@@ -1,0 +1,10 @@
+js/demo.js
+js/github.js
+js/globe.js
+js/main.js
+js/renderer.js
+js/ui.js
+js/worldgen.js
+__pycache__/
+*.pyc
+.DS_Store

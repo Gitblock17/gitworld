@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>GitWorld — Every Developer Has a Home</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=3">
+</head>
+<body>
+
+<div id="app">
+  <!-- Sidebar -->
+  <aside id="sb">
+    <div class="sb-h">
+      <img class="sb-logo" src="assets/logo.png" alt="">
+      <span class="sb-title">GitWorld</span>
+      <button class="sb-close" onclick="document.getElementById('sb').classList.add('closed');document.getElementById('menuBtn').textContent='☰';" title="Close menu">✕</button>
+    </div>
+    <nav class="sb-nav">
+      <a href="#" class="sb-link active" data-p="explore"><span class="sb-ic">🌍</span>Explore</a>
+      <a href="#" class="sb-link" data-p="profile"><span class="sb-ic">👤</span>Profile</a>
+      <a href="#" class="sb-link" data-p="about"><span class="sb-ic">ℹ️</span>About</a>
+    </nav>
+    <div class="sb-f">
+      <a href="https://github.com/GitWorldHome" target="_blank" class="sb-link" rel="noopener" title="GitHub">
+        <span class="sb-ic">
+          <svg class="sb-gh-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </span>
+      </a>
+      <a href="https://x.com/GitWorldhome" target="_blank" class="sb-link" rel="noopener" title="X">
+        <span class="sb-ic">
+          <svg class="sb-gh-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <div id="main-area">
+    <!-- Top Bar -->
+    <header id="tb">
+      <button id="menuBtn" class="tb-btn" title="Toggle Menu">☰</button>
+      <div class="tb-search">
+        <div class="tb-iw">
+          <input type="text" id="sinp" placeholder="Search any GitHub user..." autocomplete="off" spellcheck="false">
+          <div id="sdd" class="dd"></div>
+        </div>
+        <button id="sbtn" class="btn-go">Go</button>
+      </div>
+    </header>
+
+    <!-- Explore Page -->
+    <section id="p-explore" class="page active">
+      <div id="ca">
+        <canvas id="wc"></canvas>
+        <canvas id="mm" width="180" height="180"></canvas>
+        <div id="hud" class="hud">
+          <img id="ha" src="" alt="">
+          <div><strong id="hn"></strong><p id="hb"></p></div>
+          <div class="hs">
+            <div><b id="hr">0</b><span>Repos</span></div>
+            <div><b id="hst">0</b><span>Stars</span></div>
+            <div><b id="hf">0</b><span>Followers</span></div>
+          </div>
+        </div>
+        <div id="tt" class="tt"></div>
+        <div id="zl" class="zl"></div>
+        <div id="hint" class="hint"><span>🖱️ Drag to explore</span><span>🔄 Scroll to zoom</span><span>👆 Click to visit</span></div>
+      </div>
+    </section>
+
+    <!-- Profile Page -->
+    <section id="p-profile" class="page">
+      <div class="prof">
+        <div class="pcard">
+          <img id="pa" src="" alt="">
+          <div><h2 id="pn"></h2><p id="pb"></p></div>
+          <div class="ps">
+            <div><b id="pr">0</b><span>Repos</span></div>
+            <div><b id="pst">0</b><span>Stars</span></div>
+            <div><b id="pf">0</b><span>Followers</span></div>
+            <div><b id="pfg">0</b><span>Following</span></div>
+          </div>
+        </div>
+        <div class="psect"><h3>Top Languages</h3><div id="pl" class="lb"></div></div>
+        <div class="psect"><h3>Top Repositories</h3><div id="prl" class="rl"></div></div>
+      </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="p-about" class="page">
+      <div class="about">
+        <img src="assets/logo.png" alt="">
+        <h2>GitWorld</h2>
+        <p>Every GitHub developer has a home on the map. Explore a procedurally generated world where your code shapes the terrain.</p>
+        <div class="afg">
+          <div class="af"><span>🌍</span><strong>Satellite HD World</strong><p>Realistic 4K terrain with deep oceans, turquoise shallows, sandy beaches, lush forests, rolling hills and snow-capped peaks — procedurally generated from your GitHub data.</p></div>
+          <div class="af"><span>🏴</span><strong>Land Territories</strong><p>Every GitHub user owns land on the map. Territory size scales with your total stars — from a tiny Camp to a massive Empire spanning continents.</p></div>
+          <div class="af"><span>🔍</span><strong>Live Search</strong><p>Search any of 100M+ GitHub users and the camera flies to their territory. Every developer has a place in GitWorld.</p></div>
+          <div class="af"><span>📡</span><strong>Real-Time API</strong><p>Live stats, repositories, languages and follower counts from the GitHub API — your territory grows as you earn more stars.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overlays -->
+    <div id="loader" class="loader"><img src="assets/logo.png" alt=""><div class="sp"></div><p id="lt">Loading...</p></div>
+    <div id="err" class="err"></div>
+  </div>
+</div>
+
+<script src="js/app.js?v=10"></script>
+</body>
+</html>
