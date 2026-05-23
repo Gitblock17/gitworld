@@ -364,6 +364,8 @@ async function go(username){
     $('hb').textContent=tierName(r)+' · '+landColor(d.profile.login).name+' Land';
     $('hr').textContent=d.repos.length;$('hst').textContent=fmt(d.totalStars);$('hf').textContent=fmt(d.profile.followers);
     mm.style.display='block';zl.style.display='block';hint.style.opacity='1';
+    // Enable profile link now that user is loaded
+    const pl=$('profileLink');if(pl){pl.classList.remove('disabled');}
     try{history.replaceState({},'','?user='+username);}catch(e){}
   }catch(e){err.textContent=e===404?'User not found':'Network error — try again';err.style.display='block';}
   loader.style.display='none';
